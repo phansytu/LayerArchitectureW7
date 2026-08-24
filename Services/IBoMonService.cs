@@ -9,8 +9,10 @@ namespace StudentAPIw6.Services
     {
         Task<PageResponse<BoMonResponseDTO>> GetAllBoMon(PaginationRequest request);
         Task<BoMonResponseDTO> GetBoMonByMa(string maBoMon);
+        Task<BoMonResponseDTO> GetBoMonById(int id);
         Task<BoMonResponseDTO> CreateBoMon(BoMonRequestDTO.CreateBoMonDTO createDTO);
         Task<BoMonResponseDTO> UpdateBoMon(string maBoMon, BoMonRequestDTO.UpdateBoMonDTO updateDTO);
         Task<bool> DeleteBoMon(string maBoMon);
+
     }
 }

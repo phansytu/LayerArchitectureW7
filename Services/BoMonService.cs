@@ -56,6 +56,11 @@ namespace StudentAPIw6.Services
             var bm = await _business.CheckMaBM(maBoMon);
             return bm.ToResponse();
         }
+        public async Task<BoMonResponseDTO> GetBoMonById(int id)
+        {
+            var bm = await _business.CheckId(id);
+            return bm.ToResponse();
+        }
 
         public async Task<BoMonResponseDTO> UpdateBoMon(string maBoMon, BoMonRequestDTO.UpdateBoMonDTO updateDTO)
         {

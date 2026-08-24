@@ -28,12 +28,18 @@ namespace StudentAPIw6.controller
             var result = await _service.GetBoMonByMa(maBoMon);
             return Ok(result);
         }
+        [HttpGet("BoMon/{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _service.GetBoMonById(id);
+            return Ok(result);
+        }
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] BoMonRequestDTO.CreateBoMonDTO createDTO)
         {
             var result = await _service.CreateBoMon(createDTO);
-            return CreatedAtAction(nameof(GetByMa), new { maBoMon = result.maBM }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.id }, result);
         }
 
         [HttpPut("{maBoMon}")]
