@@ -17,7 +17,7 @@ namespace StudentAPIw6.Model
         [Column("gioiTinh")]
         public bool GioiTinh { get; set; }
         [Column("ngaySinh")]
-        public DateTime NgaySinh { get; set; }
+        public DateOnly NgaySinh { get; set; }
         [Column("email")]
         public required string Email { get; set; }
         [Column("diemTb")]

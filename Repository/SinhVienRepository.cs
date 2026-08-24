@@ -131,7 +131,7 @@ namespace StudentAPIw6.Services
                         GioiTinh = reader.IsDBNull(reader.GetOrdinal("gioiTinh"))
                             ? false
                             : reader.GetBoolean(reader.GetOrdinal("gioiTinh")),
-                        NgaySinh = reader.GetDateTime(reader.GetOrdinal("ngaySinh")),
+                        NgaySinh = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("ngaySinh"))),
                         Email = reader.IsDBNull(reader.GetOrdinal("email"))
                             ? null
                             : reader.GetString(reader.GetOrdinal("email")),

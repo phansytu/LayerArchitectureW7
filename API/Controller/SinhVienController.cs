@@ -50,7 +50,7 @@ namespace StudentAPIw6.controller
 
             return CreatedAtAction(
                 nameof(GetById),
-                new { maSV = result.Id },
+                new { id = result.Id },
                 result
             );
         }
@@ -61,6 +61,19 @@ namespace StudentAPIw6.controller
             [FromBody] SinhVienRequestDTO.SinhVienUpdateDTO dto)
         {
             var result = await _service.UpdateSinhVien(
+                maSV,
+                dto
+            );
+
+            return Ok(result);
+        }
+        //update
+        [HttpPatch("{maSV}")]
+        public async Task<IActionResult> PacthUpdate(
+            string maSV,
+            [FromBody] SinhVienRequestDTO.SinhVienPatchDTO dto)
+        {
+            var result = await _service.PatchUpdateSinhVien(
                 maSV,
                 dto
             );

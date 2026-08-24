@@ -31,7 +31,7 @@ namespace StudentAPIw6.AutoMapper
                 MaSV = student.MaSV,
                 HoTen = student.HoTen,
                 NgaySinh = student.NgaySinh,
-                GioiTinh = student.GioiTinh,
+                GioiTinh = student.GioiTinh ? "Nam" : "Nữ",
                 Email = student.Email,
                 DiemTB = student.DiemTB,
                 LopHocId = student.LopHocId

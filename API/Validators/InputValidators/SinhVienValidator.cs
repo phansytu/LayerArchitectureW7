@@ -25,7 +25,7 @@ namespace StudentAPIw6.API.Validators.InputValidators
                     .WithMessage("Email không được vượt quá 150 ký tự");
 
                 RuleFor(x => x.NgaySinh)
-                    .LessThan(DateTime.Today)
+                    .LessThan(DateOnly.FromDateTime(DateTime.Today))
                     .WithMessage("Ngày sinh phải nhỏ hơn ngày hiện tại");
 
                 RuleFor(x => x.DiemTB)
@@ -58,7 +58,7 @@ namespace StudentAPIw6.API.Validators.InputValidators
                     .WithMessage("Email không được vượt quá 150 ký tự");
 
                 RuleFor(x => x.NgaySinh)
-                    .LessThan(DateTime.Today)
+                    .LessThan(DateOnly.FromDateTime(DateTime.Today))
                     .WithMessage("Ngày sinh phải nhỏ hơn ngày hiện tại");
 
                 RuleFor(x => x.DiemTB)

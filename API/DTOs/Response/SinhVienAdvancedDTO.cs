@@ -15,7 +15,7 @@ namespace StudentAPIw6.API.DTOs.Response
 
         public bool GioiTinh { get; set; }
 
-        public DateTime NgaySinh { get; set; }
+        public DateOnly NgaySinh { get; set; }
 
         public string? Email { get; set; }
 

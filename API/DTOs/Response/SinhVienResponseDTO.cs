@@ -11,8 +11,8 @@ namespace StudentAPIw6.API.DTOs.Response
         public int Id { get; set; }
         public string? MaSV { get; set; }
         public string? HoTen { get; set; }
-        public bool GioiTinh { get; set; }
-        public DateTime NgaySinh { get; set; }
+        public string? GioiTinh { get; set; }
+        public DateOnly NgaySinh { get; set; }
         public string? Email { get; set; }
         public decimal DiemTB { get; set; }
         public int LopHocId { get; set; }

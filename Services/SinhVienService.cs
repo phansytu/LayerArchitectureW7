@@ -61,7 +61,7 @@ namespace StudentAPIw6.Services
             sv.updateEntity(updateStudentDTO);
 
             await _repository.UpdateAsync(sv);
-            await _repository.SaveChangesAsync(); // trước đây thiếu -> giờ có
+            await _repository.SaveChangesAsync();
 
             return sv.ToResponse();
         }
@@ -82,6 +82,32 @@ namespace StudentAPIw6.Services
                 throw new ArgumentException("Điểm tối thiểu không được lớn hơn điểm tối đa.");
 
             return await _repository.GetPagedAdvancedAsync(request);
+        }
+        public async Task<SinhVienResponseDTO> PatchUpdateSinhVien(
+    string maSV,
+    SinhVienRequestDTO.SinhVienPatchDTO patchDTO)
+        {
+            var sv = await _businessValidator.CheckIdMsv(maSV);
+
+            if (patchDTO.HoTen != null)
+                sv.HoTen = patchDTO.HoTen;
+
+            if (patchDTO.GioiTinh.HasValue)
+                sv.GioiTinh = patchDTO.GioiTinh.Value;
+
+            if (patchDTO.NgaySinh.HasValue)
+                sv.NgaySinh = patchDTO.NgaySinh.Value;
+
+            if (patchDTO.Email != null)
+                sv.Email = patchDTO.Email;
+
+            if (patchDTO.DiemTB.HasValue)
+                sv.DiemTB = patchDTO.DiemTB.Value;
+
+            await _repository.UpdateAsync(sv);
+            await _repository.SaveChangesAsync();
+
+            return sv.ToResponse();
         }
 
 
