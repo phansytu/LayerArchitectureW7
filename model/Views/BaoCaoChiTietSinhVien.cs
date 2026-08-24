@@ -11,7 +11,7 @@ namespace StudentAPIw6.Model.Views
         public string HoTen { get; set; } = string.Empty;
         public bool GioiTinh { get; set; }
         public string GioiTinhText { get; set; } = string.Empty;
-        public DateTime NgaySinh { get; set; }
+        public DateOnly NgaySinh { get; set; }
         public int Tuoi { get; set; }
         public string Email { get; set; } = string.Empty;
         public double DiemTB { get; set; }

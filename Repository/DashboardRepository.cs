@@ -3,6 +3,7 @@ using Microsoft.Data.SqlClient;
 using StudentAPIw6.API.DTOs.Request;
 using StudentAPIw6.API.DTOs.Response;
 using StudentAPIw6.Common.Wrappers;
+using StudentAPIw6.Model.Views;
 
 namespace StudentAPIw6.Repository
 {
@@ -45,9 +46,9 @@ namespace StudentAPIw6.Repository
         }
 
         // vw_BaoCao_ChiTietSinhVien (có filter + paging)
-        public async Task<PageResponse<BaoCaoChiTietSinhVienDTO>> GetBaoCaoChiTietSinhVienAsync(BaoCaoChiTietRequest request)
+        public async Task<PageResponse<BaoCaoChiTietSinhVien>> GetBaoCaoChiTietSinhVienAsync(BaoCaoChiTietRequest request)
         {
-            var response = new PageResponse<BaoCaoChiTietSinhVienDTO>
+            var response = new PageResponse<BaoCaoChiTietSinhVien>
             {
                 PageNumber = request.PageIndex,
                 PageSize = request.PageSize
@@ -81,14 +82,14 @@ namespace StudentAPIw6.Repository
                 {
                     totalCount = reader.GetInt32(reader.GetOrdinal("TotalCount"));
 
-                    response.Data.Add(new BaoCaoChiTietSinhVienDTO
+                    response.Data.Add(new BaoCaoChiTietSinhVien
                     {
                         SinhVienId = reader.GetInt32(reader.GetOrdinal("SinhVienId")),
                         MaSinhVien = reader.GetString(reader.GetOrdinal("MaSinhVien")),
                         HoTen = reader.GetString(reader.GetOrdinal("HoTen")),
                         GioiTinh = reader.GetBoolean(reader.GetOrdinal("GioiTinh")),
                         GioiTinhText = reader.GetString(reader.GetOrdinal("GioiTinhText")),
-                        NgaySinh = reader.GetDateTime(reader.GetOrdinal("NgaySinh")),
+                        NgaySinh = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("NgaySinh"))),
                         Tuoi = reader.GetInt32(reader.GetOrdinal("Tuoi")),
                         Email = reader.GetString(reader.GetOrdinal("Email")),
                         DiemTB = Convert.ToDouble(reader["DiemTB"]),
@@ -112,9 +113,9 @@ namespace StudentAPIw6.Repository
         }
 
         // vw_BaoCao_ThongKeTheoLop
-        public async Task<List<BaoCaoThongKeTheoLopDTO>> GetBaoCaoThongKeTheoLopAsync()
+        public async Task<List<ThongKeTheoLop>> GetBaoCaoThongKeTheoLopAsync()
         {
-            var result = new List<BaoCaoThongKeTheoLopDTO>();
+            var result = new List<ThongKeTheoLop>();
 
             var sql = "SELECT * FROM dbo.vw_BaoCao_ThongKeTheoLop ORDER BY LopHocId;";
 
@@ -127,7 +128,7 @@ namespace StudentAPIw6.Repository
             {
                 while (await reader.ReadAsync())
                 {
-                    result.Add(new BaoCaoThongKeTheoLopDTO
+                    result.Add(new ThongKeTheoLop
                     {
                         LopHocId = reader.GetInt32(reader.GetOrdinal("LopHocId")),
                         MaLop = reader.GetString(reader.GetOrdinal("MaLop")),

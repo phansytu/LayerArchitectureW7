@@ -32,24 +32,38 @@ namespace StudentAPIw6.Context
             .WithMany(lh => lh.SinhViens)
             .HasForeignKey(sv => sv.LopHocId);
 
-            // Index trên khóa ngoại LopHoc.boMonId
-            modelBuilder.Entity<LopHoc>()
-               .HasIndex(lh => lh.BoMonId)
+            modelBuilder.Entity<BoMon>(entity =>
+            {
+                entity.HasKey(x => x.id);
+                entity.Property(x => x.id).ValueGeneratedOnAdd();
+                entity.Property(x => x.maBM).ValueGeneratedOnAddOrUpdate();
+            }
+            );
+
+
+            modelBuilder.Entity<LopHoc>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Id).ValueGeneratedOnAdd();
+                entity.Property(x => x.MaLop).ValueGeneratedOnAddOrUpdate();
+                entity.HasIndex(lh => lh.BoMonId)
                .HasDatabaseName("IX_LopHoc_boMonId");
-
-            // Index trên khóa ngoại SinhVien.lopHocId
-            modelBuilder.Entity<SinhVien>()
-                .HasIndex(sv => sv.LopHocId)
-                .HasDatabaseName("IX_SinhVien_lopHocId");
-
-
-            modelBuilder.Entity<BaoCaoChiTietSinhVien>().ToView("vw_BaoCao_ChiTietSinhVien");
-            modelBuilder.Entity<ThongKeTheoLop>().ToView("vw_BaoCao_ThongKeTheoLop");
+            }
+            );
+            modelBuilder.Entity<SinhVien>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+                entity.Property(x => x.Id).ValueGeneratedOnAdd();
+                entity.Property(x => x.MaSV).ValueGeneratedOnAddOrUpdate();
+                entity.HasIndex(sv => sv.LopHocId)
+               .HasDatabaseName("IX_SinhVien_lopHocId");
+            }
+            );
+            modelBuilder.Entity<BaoCaoChiTietSinhVien>().HasNoKey().ToView("vw_BaoCao_ChiTietSinhVien");
+            modelBuilder.Entity<ThongKeTheoLop>().HasNoKey().ToView("vw_BaoCao_ThongKeTheoLop");
         }
 
     }
 
-    public class ThongKeTheoLop
-    {
-    }
+
 }
