@@ -18,6 +18,7 @@ namespace StudentAPIw6.Services
         //delete
         Task<bool> DeleteSinhVien(string maSV);
         Task<PageResponse<SinhVienAdvancedDTO>> GetPagedAdvancedAsync(SinhVienAdvancedRequest request);
+        Task<SinhVienResponseDTO> PatchUpdateSinhVien(string maSV, SinhVienRequestDTO.SinhVienPatchDTO patchDTO);
 
     }
 }
