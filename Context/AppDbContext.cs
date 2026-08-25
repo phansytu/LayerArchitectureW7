@@ -12,27 +12,27 @@ namespace StudentAPIw6.Context
     public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
-        public DbSet<SinhVien> SinhViens => Set<SinhVien>();
-        public DbSet<LopHoc> LopHocs => Set<LopHoc>();
-        public DbSet<BoMon> BoMons => Set<BoMon>();
-        public DbSet<BaoCaoChiTietSinhVien> BaoCaoChiTietSinhViens { get; set; }
-        public DbSet<ThongKeTheoLop> ThongKeTheoLops { get; set; }
+        public DbSet<Student> Students => Set<Student>();
+        public DbSet<Classes> Classess => Set<Classes>();
+        public DbSet<Subject> Subjects => Set<Subject>();
+        public DbSet<DetailReportStudent> DetailReportStudents { get; set; }
+        public DbSet<StatisticsByClass> StatisticsByClasss { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            // Cấu hình mối quan hệ giữa LopHoc và BoMon
-            modelBuilder.Entity<LopHoc>()
-                .HasOne(lh => lh.BoMon)          // LopHoc có một BoMon
-                .WithMany(bm => bm.lopHocs)      // BoMon có nhiều LopHocs
-                .HasForeignKey(lh => lh.BoMonId);   // Khóa ngoại ở bảng LopHoc là cột MaBM (string)
+            // Cấu hình mối quan hệ giữa Classes và Subject
+            modelBuilder.Entity<Classes>()
+                .HasOne(lh => lh.Subject)          // Classes có một Subject
+                .WithMany(bm => bm.Classess)      // Subject có nhiều Classess
+                .HasForeignKey(lh => lh.SubjectId);   // Khóa ngoại ở bảng Classes là cột MaBM (string)
 
-            modelBuilder.Entity<SinhVien>()
-            .HasOne(sv => sv.lopHoc)
-            .WithMany(lh => lh.SinhViens)
-            .HasForeignKey(sv => sv.LopHocId);
+            modelBuilder.Entity<Student>()
+            .HasOne(sv => sv.Classes)
+            .WithMany(lh => lh.Students)
+            .HasForeignKey(sv => sv.ClassesId);
 
-            modelBuilder.Entity<BoMon>(entity =>
+            modelBuilder.Entity<Subject>(entity =>
             {
                 entity.HasKey(x => x.id);
                 entity.Property(x => x.id).ValueGeneratedOnAdd();
@@ -41,26 +41,26 @@ namespace StudentAPIw6.Context
             );
 
 
-            modelBuilder.Entity<LopHoc>(entity =>
+            modelBuilder.Entity<Classes>(entity =>
             {
                 entity.HasKey(x => x.Id);
                 entity.Property(x => x.Id).ValueGeneratedOnAdd();
-                entity.Property(x => x.MaLop).ValueGeneratedOnAddOrUpdate();
-                entity.HasIndex(lh => lh.BoMonId)
-               .HasDatabaseName("IX_LopHoc_boMonId");
+                entity.Property(x => x.ClassCode).ValueGeneratedOnAddOrUpdate();
+                entity.HasIndex(lh => lh.SubjectId)
+               .HasDatabaseName("IX_Classes_SubjectId");
             }
             );
-            modelBuilder.Entity<SinhVien>(entity =>
+            modelBuilder.Entity<Student>(entity =>
             {
                 entity.HasKey(x => x.Id);
                 entity.Property(x => x.Id).ValueGeneratedOnAdd();
-                entity.Property(x => x.MaSV).ValueGeneratedOnAddOrUpdate();
-                entity.HasIndex(sv => sv.LopHocId)
-               .HasDatabaseName("IX_SinhVien_lopHocId");
+                entity.Property(x => x.StudentCode).ValueGeneratedOnAddOrUpdate();
+                entity.HasIndex(sv => sv.ClassesId)
+               .HasDatabaseName("IX_Student_ClassesId");
             }
             );
-            modelBuilder.Entity<BaoCaoChiTietSinhVien>().HasNoKey().ToView("vw_BaoCao_ChiTietSinhVien");
-            modelBuilder.Entity<ThongKeTheoLop>().HasNoKey().ToView("vw_BaoCao_ThongKeTheoLop");
+            modelBuilder.Entity<DetailReportStudent>().HasNoKey().ToView("vw_DashBoard_ChiTietStudent");
+            modelBuilder.Entity<StatisticsByClass>().HasNoKey().ToView("vw_DashBoard_StatisticsByClass");
         }
 
     }

@@ -5,15 +5,15 @@ using System.Threading.Tasks;
 
 namespace StudentAPIw6.API.DTOs.response
 {
-    public class ThongKeLopHoc
+    public class ThongKeClasses
     {
-        public int lopHocId { get; set; }
+        public int ClassesId { get; set; }
 
-        public string TenLop { get; set; } = string.Empty;
+        public string ClassName { get; set; } = string.Empty;
 
         public string ChuyenNganh { get; set; } = string.Empty;
 
-        public int SoLuongSinhVien { get; set; }
+        public int SoLuongStudent { get; set; }
 
         public decimal DiemTrungBinh { get; set; }
 

@@ -25,7 +25,7 @@ namespace StudentAPIw6.Context.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("StudentAPIw6.Model.BoMon", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Subject", b =>
                 {
                     b.Property<int>("id")
                         .ValueGeneratedOnAdd()
@@ -43,26 +43,26 @@ namespace StudentAPIw6.Context.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("BoMon");
+                    b.ToTable("Subject");
                 });
 
-            modelBuilder.Entity("StudentAPIw6.Model.LopHoc", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Classes", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int?>("BoMonid")
+                    b.Property<int?>("Subjectid")
                         .HasColumnType("int");
 
                     b.Property<string>("ChuyenNganh")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("MaLop")
+                    b.Property<string>("ClassCode")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("TenLop")
+                    b.Property<string>("ClassName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -72,12 +72,12 @@ namespace StudentAPIw6.Context.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BoMonid");
+                    b.HasIndex("Subjectid");
 
-                    b.ToTable("LopHoc");
+                    b.ToTable("Classes");
                 });
 
-            modelBuilder.Entity("StudentAPIw6.Model.SinhVien", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Student", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -89,60 +89,60 @@ namespace StudentAPIw6.Context.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("GioiTinh")
+                    b.Property<bool>("Gender")
                         .HasColumnType("bit");
 
-                    b.Property<string>("HoTen")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("MaLop")
+                    b.Property<string>("ClassCode")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("MaSV")
+                    b.Property<string>("StudentCode")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("NgaySinh")
+                    b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("lopHocId")
+                    b.Property<string>("ClassesId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("lopHocId");
+                    b.HasIndex("ClassesId");
 
-                    b.ToTable("SinhVien");
+                    b.ToTable("Student");
                 });
 
-            modelBuilder.Entity("StudentAPIw6.Model.LopHoc", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Classes", b =>
                 {
-                    b.HasOne("StudentAPIw6.Model.BoMon", "BoMon")
-                        .WithMany("lopHocs")
-                        .HasForeignKey("BoMonid");
+                    b.HasOne("StudentAPIw6.Model.Subject", "Subject")
+                        .WithMany("Classess")
+                        .HasForeignKey("Subjectid");
 
-                    b.Navigation("BoMon");
+                    b.Navigation("Subject");
                 });
 
-            modelBuilder.Entity("StudentAPIw6.Model.SinhVien", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Student", b =>
                 {
-                    b.HasOne("StudentAPIw6.Model.LopHoc", "lopHoc")
-                        .WithMany("SinhViens")
-                        .HasForeignKey("lopHocId");
+                    b.HasOne("StudentAPIw6.Model.Classes", "Classes")
+                        .WithMany("Students")
+                        .HasForeignKey("ClassesId");
 
-                    b.Navigation("lopHoc");
+                    b.Navigation("Classes");
                 });
 
-            modelBuilder.Entity("StudentAPIw6.Model.BoMon", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Subject", b =>
                 {
-                    b.Navigation("lopHocs");
+                    b.Navigation("Classess");
                 });
 
-            modelBuilder.Entity("StudentAPIw6.Model.LopHoc", b =>
+            modelBuilder.Entity("StudentAPIw6.Model.Classes", b =>
                 {
-                    b.Navigation("SinhViens");
+                    b.Navigation("Students");
                 });
 #pragma warning restore 612, 618
         }

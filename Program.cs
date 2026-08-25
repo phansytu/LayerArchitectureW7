@@ -13,9 +13,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 
 builder.Services
-    .AddSinhVienModule()
-    .AddLopHocModule()
-    .AddBoMonModule();
+    .AddStudentModule()
+    .AddClassesModule()
+    .AddSubjectModule();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();

@@ -12,7 +12,7 @@ namespace StudentAPIw6.Context.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "BoMon",
+                name: "Subject",
                 columns: table => new
                 {
                     id = table.Column<int>(type: "int", nullable: false)
@@ -22,76 +22,76 @@ namespace StudentAPIw6.Context.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_BoMon", x => x.id);
+                    table.PrimaryKey("PK_Subject", x => x.id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "LopHoc",
+                name: "Classes",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    MaLop = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TenLop = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ClassCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ClassName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ChuyenNganh = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     maBM = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    BoMonid = table.Column<int>(type: "int", nullable: true)
+                    Subjectid = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_LopHoc", x => x.Id);
+                    table.PrimaryKey("PK_Classes", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_LopHoc_BoMon_BoMonid",
-                        column: x => x.BoMonid,
-                        principalTable: "BoMon",
+                        name: "FK_Classes_Subject_Subjectid",
+                        column: x => x.Subjectid,
+                        principalTable: "Subject",
                         principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
-                name: "SinhVien",
+                name: "Student",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    MaSV = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    HoTen = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    GioiTinh = table.Column<bool>(type: "bit", nullable: false),
-                    NgaySinh = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    StudentCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Gender = table.Column<bool>(type: "bit", nullable: false),
+                    DateOfBirth = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DiemTB = table.Column<decimal>(type: "float", nullable: false),
-                    MaLop = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    lopHocId = table.Column<string>(type: "nvarchar(450)", nullable: true)
+                    ClassCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ClassesId = table.Column<string>(type: "nvarchar(450)", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_SinhVien", x => x.Id);
+                    table.PrimaryKey("PK_Student", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_SinhVien_LopHoc_lopHocId",
-                        column: x => x.lopHocId,
-                        principalTable: "LopHoc",
+                        name: "FK_Student_Classes_ClassesId",
+                        column: x => x.ClassesId,
+                        principalTable: "Classes",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_LopHoc_BoMonid",
-                table: "LopHoc",
-                column: "BoMonid");
+                name: "IX_Classes_Subjectid",
+                table: "Classes",
+                column: "Subjectid");
 
             migrationBuilder.CreateIndex(
-                name: "IX_SinhVien_lopHocId",
-                table: "SinhVien",
-                column: "lopHocId");
+                name: "IX_Student_ClassesId",
+                table: "Student",
+                column: "ClassesId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "SinhVien");
+                name: "Student");
 
             migrationBuilder.DropTable(
-                name: "LopHoc");
+                name: "Classes");
 
             migrationBuilder.DropTable(
-                name: "BoMon");
+                name: "Subject");
         }
     }
 }
