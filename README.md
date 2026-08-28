@@ -1,10 +1,119 @@
 # StudentAPIw6
 
-API quản lý Sinh viên - Lớp học 
+API quản lý Sinh viên - Lớp học - Bộ môn
 
 ---
+## 1. Cấu trúc thư mục
+```text
+StudentAPIw6/
+│
+├── Api/
+│   ├── Controller/
+│   │   ├── ClassesController.cs
+│   │   ├── StudentController.cs
+│   │   └── SubjectController.cs
+│   │
+│   ├── AutoMapper/
+│   │   ├── ClassesMapper.cs
+│   │   ├── StudentMapper.cs
+│   │   └── SubjectMapper.cs
+│   │
+│   ├── DTOs/                          # (giữ nguyên, không nằm trong yêu cầu gộp nhưng vẫn thuộc Api)
+│   │   ├── Request/
+│   │   │   ├── BaoCaoChiTietRequest.cs
+│   │   │   ├── ClassesRequestDTO.cs
+│   │   │   ├── PaginationRequest.cs
+│   │   │   ├── StudentAdvancedRequest.cs
+│   │   │   ├── StudentQueryRequest.cs
+│   │   │   ├── StudentRequestDTO.cs
+│   │   │   └── SubjectRequestDTO.cs
+│   │   └── Response/
+│   │       ├── ClassesResponeDTO.cs
+│   │       ├── DashboardSummaryDTO.cs
+│   │       ├── StudentAdvancedDTO.cs
+│   │       ├── StudentResponseDTO.cs
+│   │       ├── SubjectResponseDTO.cs
+│   │       └── ThongKeLopHoc.cs
+│   │
+│   ├── Exception/
+│   │   ├── BadRequestException.cs
+│   │   ├── ClassesException.cs
+│   │   ├── NotFoundException.cs
+│   │   ├── StudentException.cs
+│   │   └── SubjectException.cs
+│   │
+│   ├── Middlewares/
+│   │   └── GlobalExceptionHandler.cs
+│   │
+│   ├── Module/
+│   │   ├── ClassesModule.cs
+│   │   ├── StudentModule.cs
+│   │   └── SubjectModule.cs
+│   │
+│   └── Resources/                     # thư mục mới (message lỗi, resx đa ngôn ngữ, hằng số text...)
+│       └── (ví dụ: ErrorMessages.resx, Constants.cs...)
+│
+├── Common/
+│   └── Wrappers/
+│       ├── ApiResponse.cs
+│       └── PageResponse.cs
+│
+├── Context/
+│   ├── Migrations/
+│   │   ├── 20260817094628_createNew.cs
+│   │   ├── 20260817094628_createNew.Designer.cs
+│   │   └── AppDbContextModelSnapshot.cs
+│   └── AppDbContext.cs
+│
+├── Model/
+│   ├── Views/
+│   │   ├── DetailReportStudent.cs
+│   │   └── StatisticsByClass.cs
+│   ├── Classes.cs
+│   ├── Student.cs
+│   └── Subject.cs
+│
+├── Repository/
+│   ├── Implementations/
+│   │   ├── ClassesRepository.cs
+│   │   ├── DashboardRepository.cs
+│   │   ├── StudentRepository.cs
+│   │   └── SubjectRepository.cs
+│   └── Interfaces/
+│       ├── IClassesRepository.cs
+│       ├── IDashboardRepository.cs
+│       ├── IStudentRepository.cs
+│       └── ISubjectRepository.cs
+│
+├── Services/
+│   ├── Implementations/
+│   │   ├── ClassesService.cs
+│   │   ├── DashboardService.cs
+│   │   ├── StudentService.cs
+│   │   └── SubjectService.cs
+│   └── Interfaces/
+│       ├── IClassesService.cs
+│       ├── IDashboardService.cs
+│       ├── IStudentService.cs
+│       └── ISubjectService.cs
+│
+├── Validators/
+│   ├── BusinessValidators/
+│   │   ├── ClassesBusinessValidator.cs
+│   │   ├── PaginationRequestValidator.cs
+│   │   ├── StudentBusinessValidator.cs
+│   │   └── SubjectBusinessValidator.cs
+│   └── InputValidators/
+│       ├── ClassesValidator.cs
+│       ├── StudentValidator.cs
+│       └── SubjectValidator.cs
+│
+├── Properties/
+├── appsettings.json
+└── Program.cs
+```
 
-## 1. API Endpoints
+## 2. API Endpoints
 
 ### Lớp học — `/api/Classes`
 
