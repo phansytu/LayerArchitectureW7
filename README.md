@@ -18,7 +18,7 @@ StudentAPIw6/
 │   │   ├── StudentMapper.cs
 │   │   └── SubjectMapper.cs
 │   │
-│   ├── DTOs/                          # (giữ nguyên, không nằm trong yêu cầu gộp nhưng vẫn thuộc Api)
+│   ├── DTOs/                        
 │   │   ├── Request/
 │   │   │   ├── BaoCaoChiTietRequest.cs
 │   │   │   ├── ClassesRequestDTO.cs
